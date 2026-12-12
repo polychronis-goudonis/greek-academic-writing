@@ -1,26 +1,13 @@
 #!/usr/bin/env python3
 """
-check_tells.py - flag AI writing tells (late-2026 catalog) in a draft.
+check_tells.py - review recurring language and layout patterns in drafts.
 
-Usage:
-    python3 check_tells.py FILE [--lang en|el|auto] [--json] [--max-hits N]
-
-FILE can be .md, .txt, .docx or .pdf (.pdf needs the `pdftotext` program).
-Standard library only.
-
-What it reports:
-  * pattern families (contrast frames, importance flags, summary closers,
-    signposting, ...) as rates per 1,000 words, compared with a human
-    baseline. For Greek the baseline is measured on the Universal
-    Dependencies Greek GDT treebank (news, Wikipedia, European Parliament,
-    tourism texts, 2005-2012, ~55k words). A family is flagged only when the
-    draft uses it clearly more often than human text does.
-  * the individual matches, with line numbers, so they can be rewritten
-  * over-used words (Greek: compared with the same baseline)
-  * punctuation, formatting density and sentence-length variation
-
-A flag is a prompt to rewrite, not proof of AI authorship. Ordinary Greek
-uses many of these constructions; what gives text away is density.
+Usage: python3 check_tells.py FILE [--field stem] [--genre academic] [--json]
+Input: Markdown, plain text, DOCX or PDF (requires pdftotext).
+Greek academic comparisons use the thesis sample when available. News mode
+uses the Greek GDT corpus. Inspect the reported baseline before interpreting.
+Flags set reading priority. They do not establish authorship or require edits.
+Exit 2 means high-priority review items. Exit 1 signals a processing error.
 """
 
 import argparse
@@ -787,7 +774,8 @@ def print_report(path, r, max_hits):
         print()
     flagged = {f["family"] for f in r["families"] if f["flag"]}
     show = [h for h in r["hits"] if h["family"] in flagged or h["severity"] == H]
-    print(f"== Matches to rewrite ({len(show)}) ==")
+    print("Review in context. Keep precise wording. Counts are not style targets.")
+    print(f"== Matches to review ({len(show)}) ==")
     for h in show[:max_hits]:
         print(f"  line {h['line']}: [{h['family']}] “{h['context']}”")
     if len(show) > max_hits:
@@ -801,7 +789,7 @@ def print_report(path, r, max_hits):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Flag AI writing tells in a draft.")
+    ap = argparse.ArgumentParser(description="Review recurring language and layout patterns in a draft.")
     ap.add_argument("file")
     ap.add_argument("--lang", choices=["auto", "en", "el"], default="auto")
     ap.add_argument("--genre", choices=["academic", "news"], default="academic",
