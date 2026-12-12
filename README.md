@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Γλώσσα: Ελληνικά](https://img.shields.io/badge/γλώσσα-ελληνικά-0d5eaf)
 
-**Skill για Claude (μορφή Agent Skills) που γράφει και επιμελείται ελληνικά ακαδημαϊκά κείμενα, βαθμονομημένο σε 121 ανθρώπινες διπλωματικές.**
+**Οδηγίες και έλεγχος για ελληνικά ακαδημαϊκά κείμενα γραμμένα με AI: Claude, ChatGPT, Gemini ή οποιοδήποτε άλλο εργαλείο. Βαθμονομημένο σε 121 ανθρώπινες διπλωματικές.**
 
 Εργασίες, βιβλιογραφικές ανασκοπήσεις, διπλωματικές: να διαβάζονται σαν γραμμένες από φοιτητή που ξέρει το θέμα, όχι σαν απάντηση chat, και να ακολουθούν τις ελληνικές ακαδημαϊκές συμβάσεις (στίξη, αριθμοί, ορολογία, APA στα ελληνικά).
 
@@ -16,9 +16,10 @@
 
 ## Γρήγορη εκκίνηση
 
-1. Κατέβασε το `greek-academic-writing.skill` από τα [Releases](../../releases) και πρόσθεσέ το στα skills του Claude.
+1. **Claude** (και εργαλεία με Agent Skills): κατέβασε το `greek-academic-writing.skill` από τα [Releases](../../releases) και πρόσθεσέ το στα skills σου.
+   **ChatGPT, Gemini, Copilot ή οποιοδήποτε άλλο AI:** αντέγραψε τις οδηγίες από το [`PROMPT.md`](PROMPT.md) στις προσαρμοσμένες οδηγίες, σε ένα Custom GPT ή σε ένα Gem.
 2. Ζήτα: «Γράψε μου βιβλιογραφική ανασκόπηση 1500 λέξεων για… με αυτές τις πηγές».
-3. Για να ελέγξεις ένα δικό σου κείμενο χωρίς Claude:
+3. Για να ελέγξεις οποιοδήποτε κείμενο, όποιο AI κι αν το έγραψε:
 
 ```bash
 python3 scripts/check_tells.py εργασία.docx --field stem   # stem, health, soc, hum, edu ή all
@@ -76,6 +77,7 @@ All pattern matches: 25 (6.18/1,000 words; 90% of human theses below 1.51)
 | Αρχείο | Περιεχόμενο |
 |---|---|
 | `SKILL.md` | Οδηγίες για το μοντέλο: ροή εργασίας και κανόνες γραφής |
+| `PROMPT.md` | Συμπυκνωμένη έκδοση για επικόλληση σε ChatGPT, Gemini και άλλα εργαλεία |
 | `references/greek-patterns.md` | Μοτίβα AI στα ελληνικά, με μετρήσεις και παράδειγμα πριν/μετά |
 | `references/greek-academic-conventions.md` | Αριθμοί, στίξη, ορθογραφία, δομή εργασίας, APA 7 στα ελληνικά, πολιτικές AI πανεπιστημίων |
 | `references/greek-terminology.md` | Λάθη μετάφρασης όρων, ψευδόφιλοι, όροι χημικών μηχανικών |
@@ -91,7 +93,8 @@ All pattern matches: 25 (6.18/1,000 words; 90% of human theses below 1.51)
 - **Claude (εφαρμογή):** πρόσθεσε το `.skill` από τα Releases στα skills σου.
 - **Claude Code:** αντέγραψε τον φάκελο στο `~/.claude/skills/`.
 - **Άλλα εργαλεία με Agent Skills** (π.χ. Codex, Gemini CLI): η μορφή είναι το ανοιχτό πρότυπο Agent Skills, οπότε ο φάκελος φορτώνεται κατά κανόνα με τον ίδιο τρόπο. Δεν έχει δοκιμαστεί ακόμα εκεί· αν το δοκιμάσεις, άνοιξε issue.
-- **Χωρίς skills** (Custom GPT, Gem του Gemini, απλό chat): βάλε το `SKILL.md` και τα αρχεία του `references/` ως οδηγίες ή αρχεία γνώσης. Παίρνεις τους κανόνες γραφής· τον έλεγχο τον τρέχεις στον υπολογιστή σου με Python 3.
+- **ChatGPT, Gemini, Copilot και κάθε άλλο chat:** το [`PROMPT.md`](PROMPT.md) έχει τους κανόνες γραφής σε μορφή για επικόλληση, και λέει πού να τους βάλεις. Για περισσότερη ακρίβεια ανέβασε και τα αρχεία του `references/` ως αρχεία γνώσης. Τον έλεγχο τον τρέχεις στον υπολογιστή σου με Python 3.
+- Οι δοκιμές μέχρι τώρα έγιναν με Claude. Αν το χρησιμοποιήσεις με άλλο εργαλείο, πες μας πώς πήγε σε ένα issue.
 
 Ο έλεγχος θέλει μόνο Python 3 (standard library). Για PDF χρειάζεται και το `pdftotext` (πακέτο poppler-utils).
 
@@ -105,7 +108,7 @@ All pattern matches: 25 (6.18/1,000 words; 90% of human theses below 1.51)
 
 ## English summary
 
-A Claude skill for writing and editing Greek academic documents so they read as written by a careful student and follow Greek academic conventions. Its scanner compares a draft with 121 human Greek theses written before ChatGPT (2010–2022, 2.4 million words), per field (STEM, health, social sciences, humanities, education), plus a 2026 catalog of AI writing tells. Tested on 30 assignments written by a 2026 model: phrase density flagged only 6, so the skill's main value is writing guidance rather than detection. It never invents sources. It is an editing aid, not a way to evade AI detectors, and it does not replace a course's AI-disclosure rules. Works for English too.
+An AI writing skill (Claude Agent Skill, plus a copy-paste prompt for ChatGPT, Gemini and others) for writing and editing Greek academic documents so they read as written by a careful student and follow Greek academic conventions. Its scanner compares a draft with 121 human Greek theses written before ChatGPT (2010–2022, 2.4 million words), per field (STEM, health, social sciences, humanities, education), plus a 2026 catalog of AI writing tells. Tested on 30 assignments written by a 2026 model: phrase density flagged only 6, so the skill's main value is writing guidance rather than detection. It never invents sources. It is an editing aid, not a way to evade AI detectors, and it does not replace a course's AI-disclosure rules. Works for English too.
 
 ## Άδεια / License
 
