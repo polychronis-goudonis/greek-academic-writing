@@ -4,13 +4,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Γλώσσα: Ελληνικά](https://img.shields.io/badge/γλώσσα-ελληνικά-0d5eaf)
 
-**Ελληνική ακαδημαϊκή γραφή για φοιτητές και ερευνητές · 0.2.0-rc.1**
+**Ελληνική ακαδημαϊκή γραφή για φοιτητές και ερευνητές · 0.2.0**
 
 Δώσε την εκφώνηση, τα άρθρα που επιτρέπονται και το προσχέδιο ή τις σημειώσεις σου. Το skill ξεχωρίζει τη συγγραφή από την επιμέλεια και διατηρεί τις διατυπώσεις που είναι ήδη σαφείς. Ο προαιρετικός έλεγχος ύφους βασίζεται σε 121 ελληνικές διπλωματικές.
 
 ## Γρήγορη εκκίνηση
 
-Χρησιμοποίησε το [αυτόνομο prompt](PROMPT.md) σε οποιαδήποτε συνομιλία ή το [πλήρες skill](SKILL.md) με τους φακέλους του. Η δοκιμαστική έκδοση βρίσκεται στο branch `student-editing-v0.2`. Το πακέτο της 0.1.0 στα Releases δεν περιέχει τις νέες οδηγίες.
+**Claude** · [Λήψη του greek-academic-writing.skill](https://github.com/polychronis-goudonis/greek-academic-writing/releases/download/v0.2.0/greek-academic-writing.skill) από την [έκδοση v0.2.0](https://github.com/polychronis-goudonis/greek-academic-writing/releases/tag/v0.2.0). Πρόσθεσε το αρχείο στα Skills του Claude. Αν το περιβάλλον εισαγωγής ζητά ZIP, άλλαξε την κατάληξη από `.skill` σε `.zip` χωρίς αποσυμπίεση.
+
+**ChatGPT, Gemini και άλλα εργαλεία** · Αντέγραψε το [αυτόνομο prompt](PROMPT.md) στην αρχή της συζήτησης. Οι [πλήρεις οδηγίες](SKILL.md) περιλαμβάνουν και τους τοπικούς ελέγχους.
 
 | Τι θέλεις να κάνεις | Παράδειγμα αιτήματος |
 | --- | --- |
@@ -39,7 +41,7 @@ python3 scripts/compare_drafts.py original.docx revised.docx --json
 
 - **Γράφει με κανόνες που προέρχονται από μετρήσεις.** Συγκεκριμένο περιεχόμενο αντί για γενικότητες, χωρίς τα σχήματα που επαναλαμβάνουν τα μοντέλα («δεν είναι απλώς…», «Συνοψίζοντας,» σε κάθε ενότητα, Title Case στους τίτλους, μακριές παύλες), σωστή ελληνική στίξη, αριθμοί και ορολογία.
 - **Ελέγχει ένα κείμενο** (.docx, .pdf, .md, .txt) και το συγκρίνει με **121 ανθρώπινες ελληνικές διπλωματικές** γραμμένες πριν το ChatGPT (2010–2022, ~2,4 εκατ. λέξεις), χωριστά για πέντε τομείς: θετικές επιστήμες και μηχανικοί, υγεία, κοινωνικές επιστήμες, ανθρωπιστικές, εκπαίδευση.
-- **Δεν επινοεί πηγές.** Όπου λείπει πηγή βάζει `[ΠΗΓΗ;]`, όπου η πηγή είναι από μνήμη `[ΕΛΕΓΧΟΣ]`, όπου δεν είναι βέβαιος για όρο `[ΟΡΟΣ;]`.
+- **Ζητά έλεγχο των πηγών.** Όπου λείπει πηγή βάζει `[ΠΗΓΗ;]`, όπου η πηγή είναι από μνήμη `[ΕΛΕΓΧΟΣ]`, όπου δεν είναι βέβαιος για όρο `[ΟΡΟΣ;]`.
 
 ## Τι ΔΕΝ κάνει
 
@@ -92,13 +94,14 @@ All pattern matches: 25 (6.18/1,000 words; 90% of human theses below 1.51)
 | `references/greek-academic-baseline.md` | Πώς χτίστηκε το baseline των 121 διπλωματικών |
 | `references/tells-catalog.md` | Κατάλογος σημαδιών AI 2026 (αγγλικά): λέξεις, στίξη, μορφοποίηση, Word, Excel, slides |
 | `examples/greek/` | 7 αποσπάσματα πριν/μετά από πραγματικές εργασίες |
+| `scripts/compare_drafts.py` | Σύγκριση δύο εκδόσεων και εντοπισμός αριθμητικών αλλαγών και εκκρεμοτήτων |
 | `scripts/check_tells.py` | Ο έλεγχος (Python 3, μόνο standard library· για PDF χρειάζεται το `pdftotext` από το πακέτο poppler-utils) |
 | `tests/` | Αυτόματα tests και 30 δείγματα κειμένων AI (`python3 -m unittest discover tests`) |
 | `CHANGELOG.md` | Αλλαγές ανά έκδοση |
 
 ## Εγκατάσταση και άλλα εργαλεία
 
-- **Πλήρες skill.** Κατέβασε το branch από το Code → Download ZIP και αποσυμπίεσέ το. Κράτησε σε φάκελο με όνομα `greek-academic-writing` το `SKILL.md`, τους φακέλους `scripts`, `references`, `examples` και το `LICENSE`. Για εισαγωγή ως ZIP συμπίεσε αυτόν τον φάκελο με το `SKILL.md` ακριβώς μέσα του.
+- **Χειροκίνητη εγκατάσταση.** Το αρχείο `.skill` περιέχει τον φάκελο `greek-academic-writing` με το `SKILL.md`, τους φακέλους `scripts`, `references`, `examples` και την άδεια χρήσης. Για πρόσβαση στα επιμέρους αρχεία αποσυμπίεσέ το ως ZIP.
 - **Claude Code:** αντέγραψε τον φάκελο στο `~/.claude/skills/`.
 - **Άλλα εργαλεία με Agent Skills** (π.χ. Codex, Gemini CLI): η μορφή είναι το ανοιχτό πρότυπο Agent Skills, οπότε ο φάκελος φορτώνεται κατά κανόνα με τον ίδιο τρόπο. Δεν έχει δοκιμαστεί ακόμα εκεί· αν το δοκιμάσεις, άνοιξε issue.
 - **ChatGPT, Gemini, Copilot και κάθε άλλο chat:** το [`PROMPT.md`](PROMPT.md) έχει τους κανόνες γραφής σε μορφή για επικόλληση, και λέει πού να τους βάλεις. Για περισσότερη ακρίβεια ανέβασε και τα αρχεία του `references/` ως αρχεία γνώσης. Τον έλεγχο τον τρέχεις στον υπολογιστή σου με Python 3.
@@ -116,7 +119,7 @@ All pattern matches: 25 (6.18/1,000 words; 90% of human theses below 1.51)
 
 ## English summary
 
-Version 0.2.0-rc.1 adds six workflows and a read-only comparison tool for Greek drafts.
+Version 0.2.0 adds six workflows and a read-only comparison tool for Greek drafts.
 
 An AI writing skill (Claude Agent Skill, plus a copy-paste prompt for ChatGPT, Gemini and others) for writing and editing Greek academic documents so they read as written by a careful student and follow Greek academic conventions. Its scanner compares a draft with 121 human Greek theses written before ChatGPT (2010–2022, 2.4 million words), per field (STEM, health, social sciences, humanities, education), plus a 2026 catalog of AI writing tells. Tested on 30 assignments written by a 2026 model: phrase density flagged only 6, so the skill's main value is writing guidance rather than detection. The instructions require source verification. Review citations before submission. It is an editing aid, not a way to evade AI detectors, and it does not replace a course's AI-disclosure rules. Works for English too.
 
